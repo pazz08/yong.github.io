@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아빠가 만든 김산 영어 단어 퀴즈 (50개) 😊</title>
+    <style>
+        body { font-family: 'Comic Sans MS', cursive, sans-serif; text-align: center; background-color: #ffebee; color: #ff4081; }
+        h1 { color: #ff4081; font-size: 32px; }
+        .quiz-container { margin: 20px auto; width: 80%; max-width: 600px; background-color: #fff3e0; padding: 20px; border-radius: 20px; box-shadow: 0 4px 10px rgba(255, 182, 193, 0.5); }
+        .question { font-size: 22px; margin-bottom: 10px; color: #4CAF50; }
+        .options { display: flex; flex-direction: column; align-items: center; }
+        .option { margin: 5px; padding: 12px; background-color: #ffffff; border: 2px solid #ffb6c1; width: 80%; cursor: pointer; border-radius: 15px; transition: background-color 0.3s; }
+        .option:hover { background-color: #fff0f5; }
+        .option.clicked { background-color: #ff69b4 !important; } /* 1초 동안 진한 색 */
+        #result { margin-top: 20px; font-size: 20px; color: #ff4081; }
+        #submit { margin-top: 20px; padding: 12px 25px; background-color: #ff69b4; color: white; border: none; cursor: pointer; border-radius: 20px; font-size: 18px; }
+        #submit:hover { background-color: #ff1493; }
+    </style>
+</head>
+<body>
+    <h1>아빠가 만든 산이 영어 단어 퀴즈 (50개) 😊</h1>
+    <div class="quiz-container">
+        <p>재미있는 영어 단어의 의미를 골라봐요! 🎉 (맞으면 딩동댕~ 틀리면 땡!)</p>
+        <div id="quiz"></div>
+        <button id="submit">제출해요! 💖</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const quizData = [
+            { question: "Dog", options: ["강아지 🐶", "고양이 🐱", "공 ⚽", "책 📖"], answer: "강아지 🐶" },
+            { question: "Cat", options: ["강아지 🐶", "고양이 🐱", "자동차 🚗", "나무 🌳"], answer: "고양이 🐱" },
+            { question: "Ball", options: ["공 ⚽", "집 🏠", "사과 🍎", "달 🌙"], answer: "공 ⚽" },
+            { question: "Book", options: ["책 📖", "태양 ☀️", "집 🏠", "자동차 🚗"], answer: "책 📖" },
+            { question: "Car", options: ["강아지 🐶", "고양이 🐱", "자동차 🚗", "나무 🌳"], answer: "자동차 🚗" },
+            { question: "Tree", options: ["나무 🌳", "집 🏠", "사과 🍎", "달 🌙"], answer: "나무 🌳" },
+            { question: "Sun", options: ["태양 ☀️", "달 🌙", "집 🏠", "공 ⚽"], answer: "태양 ☀️" },
+            { question: "Moon", options: ["태양 ☀️", "달 🌙", "사과 🍎", "책 📖"], answer: "달 🌙" },
+            { question: "House", options: ["강아지 🐶", "집 🏠", "자동차 🚗", "나무 🌳"], answer: "집 🏠" },
+            { question: "Apple", options: ["사과 🍎", "공 ⚽", "책 📖", "태양 ☀️"], answer: "사과 🍎" },
+            { question: "Bird", options: ["새 🐦", "물고기 🐟", "말 🐴", "소 🐮"], answer: "새 🐦" },
+            { question: "Fish", options: ["물고기 🐟", "새 🐦", "돼지 🐷", "양 🐑"], answer: "물고기 🐟" },
+            { question: "Horse", options: ["말 🐴", "사자 🦁", "호랑이 🐯", "바나나 🍌"], answer: "말 🐴" },
+            { question: "Cow", options: ["소 🐮", "돼지 🐷", "양 🐑", "사자 🦁"], answer: "소 🐮" },
+            { question: "Pig", options: ["돼지 🐷", "양 🐑", "사자 🦁", "호랑이 🐯"], answer: "돼지 🐷" },
+            { question: "Sheep", options: ["양 🐑", "사자 🦁", "호랑이 🐯", "오렌지 🍊"], answer: "양 🐑" },
+            { question: "Lion", options: ["사자 🦁", "호랑이 🐯", "포도 🍇", "딸기 🍓"], answer: "사자 🦁" },
+            { question: "Tiger", options: ["호랑이 🐯", "포도 🍇", "딸기 🍓", "체리 🍒"], answer: "호랑이 🐯" },
+            { question: "Banana", options: ["바나나 🍌", "오렌지 🍊", "포도 🍇", "딸기 🍓"], answer: "바나나 🍌" },
+            { question: "Orange", options: ["오렌지 🍊", "포도 🍇", "딸기 🍓", "체리 🍒"], answer: "오렌지 🍊" },
+            { question: "Grape", options: ["포도 🍇", "딸기 🍓", "체리 🍒", "배 🍐"], answer: "포도 🍇" },
+            { question: "Strawberry", options: ["딸기 🍓", "체리 🍒", "배 🍐", "복숭아 🍑"], answer: "딸기 🍓" },
+            { question: "Cherry", options: ["체리 🍒", "배 🍐", "복숭아 🍑", "빨강 ❤️"], answer: "체리 🍒" },
+            { question: "Pear", options: ["배 🍐", "복숭아 🍑", "파랑 💙", "초록 💚"], answer: "배 🍐" },
+            { question: "Peach", options: ["복숭아 🍑", "노랑 💛", "검정 🖤", "흰색 🤍"], answer: "복숭아 🍑" },
+            { question: "Red", options: ["빨강 ❤️", "파랑 💙", "초록 💚", "노랑 💛"], answer: "빨강 ❤️" },
+            { question: "Blue", options: ["파랑 💙", "초록 💚", "노랑 💛", "검정 🖤"], answer: "파랑 💙" },
+            { question: "Green", options: ["초록 💚", "노랑 💛", "검정 🖤", "흰색 🤍"], answer: "초록 💚" },
+            { question: "Yellow", options: ["노랑 💛", "검정 🖤", "흰색 🤍", "보라 💜"], answer: "노랑 💛" },
+            { question: "Black", options: ["검정 🖤", "흰색 🤍", "보라 💜", "분홍 🌸"], answer: "검정 🖤" },
+            { question: "White", options: ["흰색 🤍", "보라 💜", "분홍 🌸", "하나 1️⃣"], answer: "흰색 🤍" },
+            { question: "Purple", options: ["보라 💜", "분홍 🌸", "하나 1️⃣", "둘 2️⃣"], answer: "보라 💜" },
+            { question: "Pink", options: ["분홍 🌸", "하나 1️⃣", "둘 2️⃣", "셋 3️⃣"], answer: "분홍 🌸" },
+            { question: "One", options: ["하나 1️⃣", "둘 2️⃣", "셋 3️⃣", "넷 4️⃣"], answer: "하나 1️⃣" },
+            { question: "Two", options: ["둘 2️⃣", "셋 3️⃣", "넷 4️⃣", "다섯 5️⃣"], answer: "둘 2️⃣" },
+            { question: "Three", options: ["셋 3️⃣", "넷 4️⃣", "다섯 5️⃣", "여섯 6️⃣"], answer: "셋 3️⃣" },
+            { question: "Four", options: ["넷 4️⃣", "다섯 5️⃣", "여섯 6️⃣", "일곱 7️⃣"], answer: "넷 4️⃣" },
+            { question: "Five", options: ["다섯 5️⃣", "여섯 6️⃣", "일곱 7️⃣", "여덟 8️⃣"], answer: "다섯 5️⃣" },
+            { question: "Six", options: ["여섯 6️⃣", "일곱 7️⃣", "여덟 8️⃣", "아홉 9️⃣"], answer: "여섯 6️⃣" },
+            { question: "Seven", options: ["일곱 7️⃣", "여덟 8️⃣", "아홉 9️⃣", "열 🔟"], answer: "일곱 7️⃣" },
+            { question: "Eight", options: ["여덟 8️⃣", "아홉 9️⃣", "열 🔟", "머리 👩"], answer: "여덟 8️⃣" },
+            { question: "Nine", options: ["아홉 9️⃣", "열 🔟", "머리 👩", "손 ✋"], answer: "아홉 9️⃣" },
+            { question: "Ten", options: ["열 🔟", "머리 👩", "손 ✋", "발 🦶"], answer: "열 🔟" },
+            { question: "Head", options: ["머리 👩", "손 ✋", "발 🦶", "눈 👀"], answer: "머리 👩" },
+            { question: "Hand", options: ["손 ✋", "발 🦶", "눈 👀", "귀 👂"], answer: "손 ✋" },
+            { question: "Foot", options: ["발 🦶", "눈 👀", "귀 👂", "코 👃"], answer: "발 🦶" },
+            { question: "Eye", options: ["눈 👀", "귀 👂", "코 👃", "입 👄"], answer: "눈 👀" },
+            { question: "Ear", options: ["귀 👂", "코 👃", "입 👄", "문 🚪"], answer: "귀 👂" },
+            { question: "Nose", options: ["코 👃", "입 👄", "문 🚪", "창문 🪟"], answer: "코 👃" },
+            { question: "Mouth", options: ["입 👄", "문 🚪", "창문 🪟", "탁자 🛋️"], answer: "입 👄" }
+        ];
+
+        const quizContainer = document.getElementById('quiz');
+        const submitButton = document.getElementById('submit');
+        const resultContainer = document.getElementById('result');
+
+        // 사운드 로드 (무료 공개 음원 사용)
+        const correctSound = new Audio('https://orangefreesounds.com/wp-content/uploads/2023/02/Correct-ding-sound-effect.mp3');
+        const wrongSound = new Audio('https://orangefreesounds.com/wp-content/uploads/2017/03/Wrong-buzzer.mp3');
+
+        function buildQuiz() {
+            const output = [];
+            quizData.forEach((currentQuestion, questionNumber) => {
+                const options = [];
+                currentQuestion.options.forEach((option, index) => {
+                    options.push(
+                        `<div class="option" onclick="selectOption(${questionNumber}, '${option.replace(/'/g, "\\'")}')">${option}</div>`
+                    );
+                });
+                output.push(
+                    `<div class="question">${currentQuestion.question}</div>
+                    <div class="options">${options.join('')}</div>`
+                );
+            });
+            quizContainer.innerHTML = output.join('');
+        }
+
+        let answers = Array(quizData.length).fill(null);
+
+        function selectOption(questionNumber, option) {
+            answers[questionNumber] = option;
+            const options = document.querySelectorAll(`.options:nth-of-type(${questionNumber + 1}) .option`);
+            options.forEach(opt => {
+                if (opt.textContent === option) {
+                    opt.classList.add('clicked'); // 1초 동안 진한 색 클래스 추가
+                    setTimeout(() => {
+                        opt.classList.remove('clicked');
+                    }, 1000); // 1초 후 제거
+                    opt.style.backgroundColor = '#ffd1dc';
+                    opt.style.borderColor = '#ff69b4';
+                } else {
+                    opt.style.backgroundColor = '#ffffff';
+                    opt.style.borderColor = '#ffb6c1';
+                }
+            });
+
+            // 사운드 재생: 맞으면 딩동댕, 틀리면 땡!
+            if (option === quizData[questionNumber].answer) {
+                correctSound.play();
+            } else {
+                wrongSound.play();
+            }
+        }
+
+        function showResults() {
+            let score = 0;
+            quizData.forEach((currentQuestion, questionNumber) => {
+                if (answers[questionNumber] === currentQuestion.answer) {
+                    score++;
+                }
+            });
+            let message = `와아~ 점수가 ${score} / ${quizData.length} 이에요! `;
+            if (score === quizData.length) {
+                message += '완벽해요! 🌟 최고예요! 🎉';
+            } else if (score > quizData.length / 2) {
+                message += '잘했어요! 😍 다음에 더 해보자! 💕';
+            } else {
+                message += '좋아요! 연습하면 더 잘할 거예요! 💪🎶';
+            }
+            resultContainer.innerHTML = message;
+        }
+
+        buildQuiz();
+        submitButton.addEventListener('click', showResults);
+    </script>
+</body>
+</html>
